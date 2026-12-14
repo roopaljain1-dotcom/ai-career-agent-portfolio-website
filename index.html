@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roopal Jain | Staff Technical Product Manager & Enterprise Solution Architect</title>
+  <meta name="description"
+    content="Executive portfolio & AI Career Agent for Roopal Jain. 20+ years scaling Enterprise Source-to-Pay platforms, Agentic AI automation, and multi-billion dollar systems at Meta & Marvell.">
+  <meta name="keywords"
+    content="Roopal Jain, Staff Product Manager, Technical Product Manager, Enterprise Solution Architect, Source to Pay, S2P, Procurement, Meta, Agentic AI">
+  <meta property="og:title" content="Roopal Jain | Staff Technical Product Manager & Enterprise Solution Architect">
+  <meta property="og:description"
+    content="Explore Roopal Jain's candidate match against target job descriptions via an interactive AI Career Agent with verified metrics and authentic LinkedIn endorsements.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+
+  <!-- 1. Header & Navigation -->
+  <header class="header" id="header">
+    <div class="container nav-wrap">
+      <a href="#" class="brand-logo" aria-label="Roopal Jain Portfolio">
+        <span>Roopal Jain</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li class="nav-dropdown">
+            <a href="about.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+              About Me <span class="dropdown-arrow">▾</span>
+            </a>
+            <ul class="dropdown-menu" aria-label="About Me Subpages">
+              <li><a href="about.html#specialties" class="dropdown-item">Specialties</a></li>
+              <li><a href="about.html#experience" class="dropdown-item">Experience</a></li>
+              <li><a href="about.html#education" class="dropdown-item">Education</a></li>
+              <li><a href="about.html#volunteering" class="dropdown-item">Volunteering</a></li>
+              <li><a href="about.html#skills" class="dropdown-item">Skills</a></li>
+              <li><a href="about.html#Certifications" class="dropdown-item">Certifications</a></li>
+            </ul>
+          </li>
+          <li><a href="#proof" class="nav-link">Professional Recommendations</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#agent" class="btn btn-secondary btn-sm">
+          ⚡ Find my fit for your job role
+        </a>
+        <button class="btn btn-primary btn-sm" onclick="app.openCalendarModal()">
+          📅 Book 30-Minute Call
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section (Larry Auyeung Inspired 2-Column with Authentic Headshot) -->
+    <section class="hero-section" id="overview">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+
+
+            <h1 class="hero-title">
+              Architecting <span class="highlight"> AI-Powered </span> Enterprise Products for Measurable Biz ROI</h1>
+
+            <p class="hero-description">
+              Strategic Enterprise Products builder with 10+ years of track record of driving massive enterprise
+              value—recovered $3.6B in
+              capital
+              at <span class="highlight">Meta</span> and $15B at <span class="highlight">Marvell</span>—by architecting
+              0-to-1 automation for procurement, global finance and supply
+              chain workflows. Expert in pioneering end-to-end Agentic B2B AI systems transforming multiple enterprise
+              operations. Visionary Enterprise Technology Leader and Solutions Architect
+              with total 20 years of experience architecting, configuring, and scaling mission-critical procurement,
+              financial,
+              and supply chain applications at Meta, Marvel and Oracle who moves from deep architectural diagnosis to
+              production deployment (Next.js, LLM orchestration) to drive measurable business ROI.
+            </p>
+            <div class="hero-pill">
+              <span class="pulse-indicator"></span>
+              <span>Open to Hire for Roles
+                Technical Product Manager/ Solution Architect / Business systems Analyst At
+                Lead or Staff roles</span>
+            </div>
+            <div class="hero-buttons">
+              <a href="#agent" class="btn btn-primary btn-lg">
+                ⚡ Find my fit for your job role
+              </a>
+              <button class="btn btn-secondary btn-lg" onclick="app.openCalendarModal()">
+                📅 Book 30-Min Intro Call
+              </button>
+              <a href="#proof" class="btn btn-secondary btn-lg">
+                🔍 What Do My XFN Partners Say About Me?
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="hero-photo-card">
+              <img src="assets/roopal-headshot.jpg" alt="Roopal Jain - Staff Technical Product Manager"
+                class="hero-headshot-img" />
+              <div class="hero-photo-badge">
+                <span class="pulse-indicator"></span>
+                <span>Roopal Jain</span>
+              </div>
+            </div>
+
+            <div class="hero-location-card">
+              <div class="hero-location-header">
+                <span aria-hidden="true">📍</span>
+                <span>Based in SF Bay Area</span>
+              </div>
+              <p class="hero-location-detail">
+                Available for in-person roles in &amp; around <strong>Santa Clara, CA</strong> and <strong>Remote</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Metrics Strip -->
+        <div class="metrics-strip" id="metrics-strip">
+          <!-- Dynamically populated from KNOWLEDGE_BASE -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Specialties Section-->
+    <section class="section" id="specialties">
+      <div class="container">
+        <div class="section-header">
+          <div
+            style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span class="section-tag">Core Competencies</span>
+              <h2 class="section-title">Architectural Mastery & Product Leadership</h2>
+            </div>
+            <a href="about.html" class="btn btn-secondary btn-sm" style="margin-bottom: 0.5rem;">
+              View Full Experience & Resume Subpages →
+            </a>
+          </div>
+          <p class="section-subtitle">
+            A rare combination of low-level transactional systems engineering and C-level executive stakeholder
+            alignment across mission-critical enterprise environments.
+          </p>
+        </div>
+
+        <div class="specialties-grid" id="specialties-grid">
+          <!-- Dynamically populated from KNOWLEDGE_BASE -->
+        </div>
+
+        <div style="text-align: center; margin-top: 2.75rem;">
+          <a href="about.html" class="btn btn-secondary btn-lg">
+            Explore All 6 Subpages (Experience, Education, Volunteering, Skills, Certifications) →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Verified Recommendations Section (Real Screenshots) -->
+    <section class="section" id="proof"
+      style="background: #F1F5F9; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Hear what CFO, Directors have to recommend</span>
+          <h2 class="section-title">What others say about Roopal Jain?</h2>
+          <p class="section-subtitle">
+            Not cherry-picked text snippets or generic quotes. Click any person's name or screenshot below to inspect
+            the authentic, unedited LinkedIn endorsements from CFOs, Direct Managers, and Engineering Directors.
+          </p>
+        </div>
+
+        <div class="recs-grid" id="recs-grid">
+          <!-- Dynamically populated from KNOWLEDGE_BASE with zoom lightboxes -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive AI Career Agent Section -->
+    <section class="section" id="agent"
+      style="background: #F1F5F9; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">AI-Powered Evaluation</span>
+          <h2 class="section-title">Roopal Jain's Interactive Career Agent</h2>
+          <p class="section-subtitle">
+            Get a job-fit evaluation for a job description against Roopal's professional experience and achievements.
+          </p>
+        </div>
+
+        <div class="agent-container">
+          <div class="card agent-card">
+            <!-- Top Status Bar -->
+            <div class="agent-top-bar">
+              <div class="agent-status-wrap">
+                <div class="agent-avatar">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
+                    <rect x="4" y="8" width="16" height="12" rx="2" />
+                    <circle cx="9" cy="13" r="1" />
+                    <circle cx="15" cy="13" r="1" />
+                  </svg>
+                </div>
+                <div class="agent-name-wrap">
+                  <h4 style="font-weight: 700; color: var(--text-main);">Roopal Jain Career Agent</h4>
+                  <div class="agent-status-label">
+                    <span class="pulse-indicator"></span>
+                    <span>Active • Claude 3.7 Sonnet Parallel Architecture</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button class="btn btn-secondary btn-sm" onclick="agentEngine.restart()" title="Restart Session">
+                  🔄 Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Chat History Area -->
+            <div class="chat-history" id="chat-history" role="log" aria-live="polite">
+              <!-- Dynamically populated by CareerAgentEngine -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer style="padding: 4rem 0 3rem; border-top: 1px solid var(--border-subtle); background: #FFFFFF;">
+    <div class="container" style="display: flex; flex-direction: column; gap: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <h3
+            style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">
+            Roopal Jain
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Staff Technical Product Manager & Enterprise Solution Architect
+          </p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+          <a href="https://calendar.app.google/JJTBC4aeUa6wbJD69" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary btn-sm">
+            📅 Google Calendar
+          </a>
+          <a href="https://www.linkedin.com/in/roopal-jain-enterprise-ai/" target="_blank" rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm">
+            LinkedIn Profile
+          </a>
+        </div>
+      </div>
+
+      <div
+        style="border-top: 1px solid var(--border-subtle); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: var(--text-dim);">
+        <div>
+          © 2026 Roopal Jain. Built with anti-generic taste, verified evidence, and parallel agentic evaluation.
+        </div>
+        <div style="font-family: var(--font-mono);">
+          Zero PII Leakage • Strictly Grounded • 14 Subagent Verified
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. Lightbox Modal for Authentic Screenshots -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true"
+    aria-label="Authentic LinkedIn Endorsement Lightbox">
+    <div class="modal-card" style="max-width: 900px; padding: 1.5rem;">
+      <button class="modal-close-btn" onclick="app.closeLightbox()" aria-label="Close Lightbox">✕</button>
+      <div style="margin-bottom: 1rem; padding-right: 2rem;" id="lightbox-caption">
+        <!-- Caption injected via JS -->
+      </div>
+      <div
+        style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-medium); background: #F8FAFC; text-align: center;">
+        <img id="lightbox-img" src="" alt="LinkedIn Recommendation Enlarged"
+          style="max-width: 100%; max-height: 75vh; object-fit: contain; display: block; margin: 0 auto;" />
+      </div>
+      <div style="margin-top: 0.8rem; text-align: right;">
+        <span style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-dim);">Press ESC or click
+          backdrop to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Google Calendar Booking Modal -->
+  <div class="modal-backdrop" id="calendar-modal" role="dialog" aria-modal="true"
+    aria-label="Book Call with Roopal Jain">
+    <div class="modal-card" style="max-width: 650px;">
+      <button class="modal-close-btn" onclick="app.closeCalendarModal()" aria-label="Close Modal">✕</button>
+      <div style="margin-bottom: 1.5rem;">
+        <span class="badge badge-strong" style="margin-bottom: 0.5rem;">Direct Scheduling</span>
+        <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-main); margin-top: 0.3rem;">
+          Schedule an Executive Intro with Roopal Jain
+        </h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.4rem;">
+          Select a convenient time for a 30-minute introductory conversation regarding Staff / Lead PM roles,
+          architecture advisory, or target opportunities.
+        </p>
+      </div>
+
+      <div
+        style="padding: 1.5rem; background: var(--bg-accent-soft); border: 1px solid #BAE6FD; border-radius: var(--radius-md); margin-bottom: 1.8rem; text-align: center;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📅</div>
+        <h4 style="font-weight: 700; color: var(--text-main); margin-bottom: 0.4rem;">Google Calendar Appointment
+          Scheduling</h4>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          Direct real-time calendar availability synced with Google Calendar.
+        </p>
+        <a href="https://calendar.app.google/JJTBC4aeUa6wbJD69" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-lg" style="display: inline-flex; width: auto;">
+          Open Booking Widget (https://calendar.app.google) ↗
+        </a>
+      </div>
+
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--text-dim);">
+        <span>No vendor solicitations or sales outreach</span>
+        <button class="btn btn-secondary btn-sm" onclick="app.closeCalendarModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/tracker.js"></script>
+  <script src="js/knowledge-base.js"></script>
+  <script src="js/agent-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

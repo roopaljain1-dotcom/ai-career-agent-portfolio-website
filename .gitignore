@@ -1,0 +1,20 @@
+# Private & confidential source documents (NEVER commit to public GitHub)
+About me/
+JDs/
+coach guidelines/
+recruiter guidelines/
+resumes/
+extracted_*.txt
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

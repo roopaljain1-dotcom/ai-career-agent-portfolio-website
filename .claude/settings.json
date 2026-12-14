@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(About me/**)",
+      "Edit(JDs/**)",
+      "Edit(recruiter guidelines/**)",
+      "Edit(coach guidelines/**)",
+      "Bash(*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/check-secrets-pii.cjs"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/verify-evidence-grounding.cjs"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Bash|MCP|*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/guard-gdrive-sheets-delete.cjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/run-tests.cjs"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/verify-evidence-grounding.cjs"
+          }
+        ]
+      }
+    ]
+  }
+}

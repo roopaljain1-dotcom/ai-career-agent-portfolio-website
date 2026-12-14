@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Metrics Dashboard | RoopalJain.com</title>
+  <meta name="description" content="Product management analytics dashboard for RoopalJain.com recruiter funnel, AI agent engagement, and lead conversion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .dash-wrap {
+      padding: 6.5rem 0 4rem;
+    }
+    .dash-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .dash-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .dash-grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+    @media (max-width: 900px) {
+      .dash-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dash-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
+    }
+    .dash-panel h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .funnel-step {
+      margin-bottom: 0.9rem;
+    }
+    .funnel-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+    .funnel-bar-bg {
+      height: 12px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .funnel-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan-primary), var(--emerald-primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .mix-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+    .mix-row:last-child {
+      border-bottom: none;
+    }
+    .dash-table-wrap {
+      overflow-x: auto;
+    }
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .dash-table th,
+    .dash-table td {
+      text-align: left;
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    .dash-table th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: #F8FAFC;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--cyan-light);
+      color: var(--cyan-primary);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span>Roopal<span class="highlight">Jain</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Portfolio Home</a>
+        <a href="index.html#agent">AI Career Agent</a>
+        <a href="dashboard.html" style="color: var(--cyan-primary); font-weight: 700;">PM Metrics Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">← Back to Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-wrap">
+    <div class="container">
+      <div class="dash-topbar">
+        <div>
+          <span class="section-tag">Product Analytics &amp; Conversion</span>
+          <h1 class="section-title" style="margin-bottom: 0.35rem;">RoopalJain.com PM Metrics Dashboard</h1>
+          <p class="section-subtitle" style="margin: 0;">
+            North Star: <strong>Qualified Call &amp; Lead Conversion Rate</strong> — tracking Recruiter &amp; Hiring Manager fit discovery.
+          </p>
+        </div>
+        <div class="dash-controls">
+          <span class="status-pill" id="data-source-pill">Loading...</span>
+          <button class="btn btn-secondary btn-sm" id="toggle-demo-btn" onclick="dashboard.toggleMode()">View Sample Data</button>
+          <button class="btn btn-secondary btn-sm" onclick="dashboard.loadLive()">↻ Refresh Live Sheet</button>
+          <button class="btn btn-primary btn-sm" onclick="dashboard.exportCSV()">⬇ Export CSV</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <div class="kpi-card">
+          <div class="kpi-label">North Star: Conversion Rate</div>
+          <div class="kpi-value" id="kpi-conversion">—</div>
+          <div class="kpi-sub" id="kpi-conversion-sub">Booked Call or Lead Form / Qualified Sessions</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unique Sessions</div>
+          <div class="kpi-value" id="kpi-sessions">—</div>
+          <div class="kpi-sub" id="kpi-sessions-sub">Recruiter + Hiring Manager share</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">JDs Evaluated</div>
+          <div class="kpi-value" id="kpi-jds">—</div>
+          <div class="kpi-sub" id="kpi-jds-sub">Avg JD length</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Questions Asked</div>
+          <div class="kpi-value" id="kpi-questions">—</div>
+          <div class="kpi-sub" id="kpi-questions-sub">Coach chips vs. custom</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Exit Leads Captured</div>
+          <div class="kpi-value" id="kpi-leads">—</div>
+          <div class="kpi-sub" id="kpi-leads-sub">1+ min dwell exit form</div>
+        </div>
+      </section>
+
+      <!-- Funnel & Breakdown -->
+      <section class="dash-grid-2">
+        <div class="dash-panel">
+          <h2>
+            <span>Activation &amp; Conversion Funnel</span>
+            <span class="badge badge-strong" style="font-size: 0.72rem;">Session-Level</span>
+          </h2>
+          <div id="funnel-container"></div>
+        </div>
+
+        <div class="dash-panel">
+          <h2>
+            <span>Persona &amp; Channel Breakdown</span>
+            <span class="badge badge-adjacent" style="font-size: 0.72rem;">Intent Mix</span>
+          </h2>
+          <div id="breakdown-container"></div>
+        </div>
+      </section>
+
+      <!-- Top Questions & Leads -->
+      <section class="dash-grid-2">
+        <div class="dash-panel">
+          <h2><span>Recent Questions &amp; JD Submissions</span></h2>
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Persona</th>
+                  <th>Event</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <h2><span>Captured Leads &amp; Call Conversions</span></h2>
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Persona</th>
+                  <th>Status</th>
+                  <th>Details / Comments</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/tracker.js"></script>
+  <script>
+    const SAMPLE_ROWS = [
+      { timestamp: "2026-12-13T16:10:00Z", sessionId: "sid_oa101", persona: "hiring_manager", eventType: "persona_selected", bookedCallClicked: false, questionOrAction: "Visitor identified as: hiring_manager", jdLength: 0 },
+      { timestamp: "2026-12-13T16:11:20Z", sessionId: "sid_oa101", persona: "hiring_manager", eventType: "jd_submitted", bookedCallClicked: false, questionOrAction: "Submitted JD (3420 characters)", jdLength: 3420 },
+      { timestamp: "2026-12-13T16:13:05Z", sessionId: "sid_oa101", persona: "hiring_manager", eventType: "question_asked", bookedCallClicked: false, questionOrAction: "How do you define measurable success criteria for AI or automated workflows?", jdLength: 0 },
+      { timestamp: "2026-12-13T16:14:40Z", sessionId: "sid_oa101", persona: "hiring_manager", eventType: "book_call_clicked", bookedCallClicked: true, questionOrAction: "Visitor clicked 30-min Google Calendar booking CTA from: chat_action_loop", jdLength: 0 },
+      { timestamp: "2026-12-13T17:02:10Z", sessionId: "sid_in202", persona: "recruiter", eventType: "persona_selected", bookedCallClicked: false, questionOrAction: "Visitor identified as: recruiter", jdLength: 0 },
+      { timestamp: "2026-12-13T17:03:00Z", sessionId: "sid_in202", persona: "recruiter", eventType: "jd_submitted", bookedCallClicked: false, questionOrAction: "Submitted JD (2180 characters)", jdLength: 2180 },
+      { timestamp: "2026-12-13T17:04:45Z", sessionId: "sid_in202", persona: "recruiter", eventType: "lead_exit_feedback", bookedCallClicked: false, questionOrAction: "Lead Capture (155s) | Email: recruiter@intuit-example.com | LinkedIn: https://linkedin.com/in/example | Comments: Principal PM Enterprise Finance match looks strong.", jdLength: 0 },
+      { timestamp: "2026-12-13T18:20:00Z", sessionId: "sid_rec303", persona: "recruiter", eventType: "persona_selected", bookedCallClicked: false, questionOrAction: "Visitor identified as: recruiter", jdLength: 0 },
+      { timestamp: "2026-12-13T18:21:15Z", sessionId: "sid_rec303", persona: "recruiter", eventType: "question_asked", bookedCallClicked: false, questionOrAction: "Tell me about yourself", jdLength: 0 },
+      { timestamp: "2026-12-13T18:23:00Z", sessionId: "sid_rec303", persona: "recruiter", eventType: "book_call_clicked", bookedCallClicked: true, questionOrAction: "Visitor clicked 30-min Google Calendar booking CTA from: portfolio_cta", jdLength: 0 },
+      { timestamp: "2026-12-13T19:05:00Z", sessionId: "sid_se404", persona: "someone_else", eventType: "persona_selected", bookedCallClicked: false, questionOrAction: "Visitor identified as: someone_else", jdLength: 0 }
+    ];
+
+    const dashboard = {
+      mode: 'live',
+      rows: [],
+
+      async init() {
+        await this.loadLive();
+      },
+
+      async loadLive() {
+        const pill = document.getElementById('data-source-pill');
+        pill.textContent = 'Connecting to Google Sheet...';
+        try {
+          const url = `${AnalyticsTracker.WEBHOOK_URL}?action=dashboard`;
+          const res = await fetch(url);
+          const json = await res.json();
+          if (json && Array.isArray(json.rows)) {
+            this.mode = 'live';
+            this.rows = json.rows;
+            pill.textContent = `Live Google Sheet (${this.rows.length} events)`;
+            document.getElementById('toggle-demo-btn').textContent = 'View Sample Data';
+            this.render();
+            return;
+          }
+          throw new Error('Unexpected response');
+        } catch (err) {
+          this.mode = 'sample';
+          this.rows = SAMPLE_ROWS;
+          pill.textContent = 'Sample Preview (Redeploy Apps Script doGet for live)';
+          document.getElementById('toggle-demo-btn').textContent = 'Retry Live Sheet';
+          this.render();
+        }
+      },
+
+      toggleMode() {
+        if (this.mode === 'live') {
+          this.mode = 'sample';
+          this.rows = SAMPLE_ROWS;
+          document.getElementById('data-source-pill').textContent = 'Sample Preview (11 events)';
+          document.getElementById('toggle-demo-btn').textContent = 'Switch to Live Sheet';
+          this.render();
+        } else {
+          this.loadLive();
+        }
+      },
+
+      render() {
+        const rows = this.rows;
+        const sessions = new Map();
+
+        let jdCount = 0;
+        let jdLengthSum = 0;
+        let qCount = 0;
+        let leadCount = 0;
+        let callCount = 0;
+
+        rows.forEach(r => {
+          const sid = r.sessionId || 'unknown';
+          if (!sessions.has(sid)) {
+            sessions.set(sid, {
+              persona: r.persona || 'unknown',
+              engaged: false,
+              jdSubmitted: false,
+              questionAsked: false,
+              converted: false,
+              bookedCall: false,
+              leadCaptured: false
+            });
+          }
+          const s = sessions.get(sid);
+          if (r.persona && r.persona !== 'unknown') s.persona = r.persona;
+
+          if (r.eventType === 'jd_submitted' || r.eventType === 'LLM_JD_EVALUATED') {
+            jdCount++;
+            jdLengthSum += Number(r.jdLength || 0);
+            s.engaged = true;
+            s.jdSubmitted = true;
+          }
+          if (r.eventType === 'question_asked') {
+            qCount++;
+            s.engaged = true;
+            s.questionAsked = true;
+          }
+          if (r.eventType === 'book_call_clicked' || r.bookedCallClicked) {
+            callCount++;
+            s.converted = true;
+            s.bookedCall = true;
+          }
+          if (r.eventType === 'lead_exit_feedback') {
+            leadCount++;
+            s.converted = true;
+            s.leadCaptured = true;
+          }
+        });
+
+        const totalSessions = sessions.size;
+        const qualifiedSessions = [...sessions.values()].filter(s => s.persona === 'recruiter' || s.persona === 'hiring_manager');
+        const engagedSessions = [...sessions.values()].filter(s => s.engaged);
+        const convertedQualified = qualifiedSessions.filter(s => s.converted);
+        const allConverted = [...sessions.values()].filter(s => s.converted);
+
+        const convDenom = qualifiedSessions.length || totalSessions || 1;
+        const convNum = qualifiedSessions.length ? convertedQualified.length : allConverted.length;
+        const convRate = Math.round((convNum / convDenom) * 100);
+        const qualShare = totalSessions ? Math.round((qualifiedSessions.length / totalSessions) * 100) : 0;
+        const avgJdLen = jdCount ? Math.round(jdLengthSum / jdCount) : 0;
+
+        document.getElementById('kpi-conversion').textContent = `${convRate}%`;
+        document.getElementById('kpi-conversion-sub').textContent = `${convNum} of ${convDenom} qualified sessions converted`;
+        document.getElementById('kpi-sessions').textContent = totalSessions;
+        document.getElementById('kpi-sessions-sub').textContent = `${qualShare}% Recruiter / Hiring Manager`;
+        document.getElementById('kpi-jds').textContent = jdCount;
+        document.getElementById('kpi-jds-sub').textContent = `Avg ${avgJdLen.toLocaleString()} chars`;
+        document.getElementById('kpi-questions').textContent = qCount;
+        document.getElementById('kpi-questions-sub').textContent = `${engagedSessions.length} engaged sessions`;
+        document.getElementById('kpi-leads').textContent = leadCount;
+        document.getElementById('kpi-leads-sub').textContent = `${callCount} calendar CTA clicks`;
+
+        // Funnel
+        const funnelSteps = [
+          { label: '1. Sessions Tracked', count: totalSessions },
+          { label: '2. Recruiter / Hiring Manager Identified', count: qualifiedSessions.length },
+          { label: '3. Engaged with AI Agent (JD or Q&A)', count: engagedSessions.length },
+          { label: '4. Converted (Booked Call or Lead Form)', count: allConverted.length }
+        ];
+        const maxFunnel = Math.max(totalSessions, 1);
+        document.getElementById('funnel-container').innerHTML = funnelSteps.map(step => {
+          const pct = Math.round((step.count / maxFunnel) * 100);
+          return `
+            <div class="funnel-step">
+              <div class="funnel-meta">
+                <span>${step.label}</span>
+                <span>${step.count} (${pct}%)</span>
+              </div>
+              <div class="funnel-bar-bg">
+                <div class="funnel-bar-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Persona Breakdown
+        const personaCounts = { recruiter: 0, hiring_manager: 0, someone_else: 0, unknown: 0 };
+        sessions.forEach(s => {
+          personaCounts[s.persona] = (personaCounts[s.persona] || 0) + 1;
+        });
+        document.getElementById('breakdown-container').innerHTML = [
+          { label: '👔 Recruiter Sessions', val: personaCounts.recruiter },
+          { label: '💼 Hiring Manager Sessions', val: personaCounts.hiring_manager },
+          { label: '🌐 Someone Else (Anti-Spam Gated)', val: personaCounts.someone_else },
+          { label: '📅 Calendar CTA Clicks', val: callCount },
+          { label: '✉️ Exit Lead Submissions', val: leadCount }
+        ].map(item => `
+          <div class="mix-row">
+            <span>${item.label}</span>
+            <strong>${item.val}</strong>
+          </div>
+        `).join('');
+
+        // Recent Events Table
+        const recent = [...rows].reverse().slice(0, 12);
+        document.getElementById('events-tbody').innerHTML = recent.map(r => `
+          <tr>
+            <td style="white-space: nowrap;">${(r.timestamp || '').slice(0, 16).replace('T', ' ')}</td>
+            <td>${r.persona || 'unknown'}</td>
+            <td><code>${r.eventType}</code></td>
+            <td>${this.escapeHtml((r.questionOrAction || '').slice(0, 120))}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="4">No events yet.</td></tr>';
+
+        // Leads & Conversions Table
+        const leadRows = [...rows].reverse().filter(r => r.eventType === 'lead_exit_feedback' || r.eventType === 'book_call_clicked');
+        document.getElementById('leads-tbody').innerHTML = leadRows.map(r => `
+          <tr>
+            <td><code>${r.sessionId}</code></td>
+            <td>${r.persona || 'unknown'}</td>
+            <td><span class="badge ${r.eventType === 'book_call_clicked' ? 'badge-expert' : 'badge-strong'}">${r.eventType === 'book_call_clicked' ? 'Call CTA' : 'Lead Form'}</span></td>
+            <td>${this.escapeHtml(r.questionOrAction || '')}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="4">No conversions recorded yet.</td></tr>';
+      },
+
+      escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      },
+
+      exportCSV() {
+        const headers = ['Timestamp', 'Session ID', 'Persona', 'Event Type', 'Booked Call', 'Detail', 'JD Length'];
+        const csvLines = [headers.join(',')].concat(
+          this.rows.map(r => [
+            r.timestamp,
+            r.sessionId,
+            r.persona,
+            r.eventType,
+            r.bookedCallClicked,
+            `"${String(r.questionOrAction || '').replace(/"/g, '""')}"`,
+            r.jdLength || 0
+          ].join(','))
+        );
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `roopaljain-metrics-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => dashboard.init());
+  </script>
+</body>
+
+</html>
